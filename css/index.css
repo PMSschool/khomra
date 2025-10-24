@@ -9,6 +9,7 @@
   --second-color: #3C466B;
   --third-color: #596699;
   --fourth-color: #F3F9FB;
+  --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 body {
@@ -176,6 +177,11 @@ nav {
 .banner img {
   width: 250px;
   border-radius: 10px;
+  transition: 0.5s;
+
+  &:hover {
+    transform: scale(1.1);
+  }
 }
 
 .carousel button {
@@ -212,7 +218,8 @@ nav {
     align-items: center;
 
     h3 {
-      color: var(--first-color)
+      color: var(--first-color);
+      font-size: 35px;
     }
 
     a {
@@ -228,6 +235,12 @@ nav {
     .card {
       border-radius: 15px;
       overflow: hidden;
+      transition: 0.5s;
+
+      &:hover {
+        box-shadow: var(--box-shadow);
+        transform: scale(1.1);
+      }
 
       img {
         background-color: #f5f5f5;
@@ -273,7 +286,8 @@ nav {
     align-items: center;
 
     h3 {
-      color: var(--first-color)
+      color: var(--first-color);
+      font-size: 35px;
     }
 
     a {
@@ -292,6 +306,12 @@ nav {
       position: relative;
       background-color: var(--second-color);
       border-radius: 7px;
+      transition: 0.5s;
+
+      &:hover {
+        box-shadow: var(--box-shadow);
+        transform: scale(1.1);
+      }
 
       .image {
         img {
@@ -319,6 +339,84 @@ nav {
   }
 }
 
+
+/* testimonials style */
+.testimonials {
+  .head-section {
+    margin-bottom: 10%;
+    display: flex;
+    justify-content: center;
+
+    h3 {
+      font-size: 40px;
+      width: fit-content;
+      transition: 0.5s;
+      position: relative;
+      padding: 5px 20px;
+      border: 1px solid var(--first-color);
+      border-radius: 15px;
+
+      &:hover::after {
+        width: 50%;
+      }
+
+      &:hover::before {
+        width: 50%;
+      }
+
+      &:hover {
+        color: white;
+      }
+
+      &::after {
+        content: "";
+        background-color: var(--first-color);
+        border-radius: 15px 0 0 15px;
+        position: absolute;
+        width: 8px;
+        height: 100%;
+        left: 0;
+        transition: 0.5s;
+        z-index: -1;
+        top: 0;
+      }
+
+      &::before {
+        content: "";
+        background-color: var(--first-color);
+        border-radius: 0 15px 15px 0;
+        position: absolute;
+        width: 8px;
+        height: 100%;
+        right: 0;
+        transition: 0.5s;
+        z-index: -1;
+        top: 0;
+      }
+    }
+  }
+
+  .box {
+    background-color: var(--fourth-color);
+    transition: 0.5s;
+
+    &:hover {
+      box-shadow: var(--box-shadow);
+      transform: scale(1.03);
+    }
+
+    .image {
+      width: 100px;
+      position: absolute;
+      border-radius: 50%;
+      overflow: hidden;
+      right: -10px;
+      top: -50px;
+      border: 8px solid white;
+    }
+  }
+}
+
 /* footer */
 .footer {
   background-color: var(--second-color);
@@ -332,10 +430,6 @@ nav {
 
   .info p {
     margin: 0;
-  }
-
-  .info .text:last-child {
-    margin-top: 3px;
   }
 
   .category p, .pages p {
